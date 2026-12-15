@@ -358,7 +358,7 @@
   .envelope {
     position: relative;
     width: 280px; height: 186px;
-    perspective: 900px;
+    perspective: 1600px;                          /* 뚜껑이 열릴 때 과하게 커 보이지 않게 */
     margin-top: 70px;
     animation: bob 3s ease-in-out infinite;       /* 둥실둥실 */
   }
@@ -400,12 +400,25 @@
   .flap {
     position: absolute; left: 0; top: 0;
     width: 280px; height: 116px;
+    transform-origin: top center;
+    transform-style: preserve-3d;                   /* 앞면·뒷면을 따로 보여주려고 */
+    z-index: 3;
+    transition: transform .9s cubic-bezier(.45,.05,.3,1.2), z-index 0s linear .45s;
+  }
+  .flap-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .flap-front {                                   /* 닫혀 있을 때 보이는 겉면 */
     background: #eebfa8;
     /* 윗모서리 둥글고 끝이 동그란 뚜껑 */
     clip-path: path('M22 0 H258 Q280 0 280 18 L164 104 Q140 120 116 104 L0 18 Q0 0 22 0 Z');
-    transform-origin: top center;
-    z-index: 3;
-    transition: transform .9s cubic-bezier(.45,.05,.3,1.2), z-index 0s linear .45s;
+  }
+  .flap-back {                                    /* 열렸을 때 보이는 안쪽 면 */
+    background: linear-gradient(to top, #f9e4d8, #fbeee6);
+    transform: rotateX(180deg);
+    /* 뒤집혀 보이므로 위아래를 미리 뒤집은 모양 */
+    clip-path: path('M22 116 H258 Q280 116 280 98 L164 12 Q140 -4 116 12 L0 98 Q0 116 22 116 Z');
   }
   .seal {                                          /* 하트 스티커 */
     position: absolute; left: 50%; top: 104px;
@@ -469,7 +482,7 @@
         <p class="l-eyebrow">우리 가족들께 ♡</p>
         <p class="l-title">상견례에 초대해요</p>
       </div>
-      <div class="flap"></div>
+      <div class="flap"><div class="flap-face flap-front"></div><div class="flap-face flap-back"></div></div>
       <div class="seal">♥</div>
       <span class="pop" style="--x:-70px;--y:-90px;--r:-20deg">♥</span>
       <span class="pop" style="--x:60px;--y:-110px;--r:15deg;animation-delay:.1s">♡</span>
